@@ -189,13 +189,18 @@ def main():
             i = args.index("--pregenfile")
             pregenfile = args[i + 1]
 
-        if pregenfile and os.path.isfile(pregenfile):
+                if pregenfile and os.path.isfile(pregenfile):
             history = load_history(pregenfile)
-            # Use last N entries (most recent session)
-            # index into the tail of history
-            tail_start = max(0, len(history) - 999)
-            tail = history[tail_start:]
-            values = tail[index % len(tail)] if tail else generate_one_set()
+            if history:
+                # Negative indexing use karenge taaki aakhir (end) se naye items uthein
+                # Jaise index 0 ke liye last item (-1), index 1 ke liye (-2), etc.
+                target_idx = -(index + 1)
+                if abs(target_idx) <= len(history):
+                    values = history[target_idx]
+                else:
+                    values = history[-1]
+            else:
+                values = generate_one_set()
         else:
             values = generate_one_set()
 
